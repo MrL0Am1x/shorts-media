@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000}canvas{display:block}
+@font-face{font-family:Osw;src:url(fonts/Oswald.ttf)}@font-face{font-family:IT;src:url(fonts/Inter.ttf)}</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script></head>
+<body><canvas id="out" width="1080" height="1920"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+const W = 1080, H = 1920, S = new URLSearchParams(location.search).get('s');
+const gl = document.createElement('canvas'); gl.width = W; gl.height = H;
+const renderer = new THREE.WebGLRenderer({ canvas: gl, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0; renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, W / H, .1, 3000);
+const composer = new EffectComposer(renderer); composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), .7, .6, .82); composer.addPass(bloom); composer.addPass(new OutputPass());
+const out = document.getElementById('out'), oc = out.getContext('2d');
+await document.fonts.load('700 80px Osw', 'АБВ'); await document.fonts.load('600 40px IT', 'АБВ');
+const mod = await import(`./${S}/scene.js`);
+const C = { THREE, scene, camera, renderer, bloom, W, H };
+await mod.setup(C);
+window.DUR = mod.DUR;
+window.renderAt = t => { mod.update(t, C); composer.render(); oc.drawImage(gl, 0, 0); mod.overlay(oc, t, C); return out.toDataURL('image/jpeg', .9); };
+window.ready = true;
+</script></body></html>
