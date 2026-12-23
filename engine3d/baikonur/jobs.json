@@ -1,0 +1,50 @@
+{
+ "style": "3d animated movie still, pixar style, disney animation, stylized characters, cinematic lighting, highly detailed, octane render, volumetric light, masterpiece",
+ "neg": "text, letters, watermark, logo, blurry, lowres, deformed, extra fingers, ugly, photo, realistic photo, 2d, flat",
+ "w": 768,
+ "h": 1344,
+ "steps": 7,
+ "cfg": 2.0,
+ "jobs": [
+  {
+   "out": "/home/user/studio2/baikonur/img/1.png",
+   "prompt": "dawn over the flat kazakh steppe, a tall soviet Vostok rocket standing on the launch pad with service towers, golden sunrise, dramatic sky, tiny figures of engineers, epic wide shot",
+   "seed": 101
+  },
+  {
+   "out": "/home/user/studio2/baikonur/img/2.png",
+   "prompt": "Yuri Gagarin, young smiling soviet cosmonaut with short brown hair, orange SK-1 spacesuit, white helmet with red letters CCCP, walking toward the camera on the launch pad at dawn, rocket behind him, determined heroic face, cinematic medium shot",
+   "seed": 102
+  },
+  {
+   "out": "/home/user/studio2/baikonur/img/3.png",
+   "prompt": "the soviet Vostok rocket lifting off, huge fire and smoke clouds, steppe at dawn, engineers watching from a bunker, epic dramatic angle",
+   "seed": 103
+  },
+  {
+   "out": "/home/user/studio2/baikonur/img/4.png",
+   "prompt": "Yuri Gagarin, young smiling soviet cosmonaut with short brown hair, orange SK-1 spacesuit, white helmet with red letters CCCP inside a tiny spherical capsule cockpit, looking out of a round window at the blue planet Earth, amazed face, warm cockpit light",
+   "seed": 104
+  },
+  {
+   "out": "/home/user/studio2/baikonur/img/5.png",
+   "prompt": "an old 1950s soviet secret map of kazakhstan on a wooden desk, red pencil, a rubber stamp, lamp light, two locations circled, documents marked secret",
+   "seed": 105
+  },
+  {
+   "out": "/home/user/studio2/baikonur/img/6.png",
+   "prompt": "1950s western spies in trench coats and hats studying a map at night in a dim office, cigarette smoke, suspicious faces, noir lighting",
+   "seed": 106
+  },
+  {
+   "out": "/home/user/studio2/baikonur/img/7.png",
+   "prompt": "a small lonely railway station in the kazakh steppe in 1955, a wooden sign, a steam locomotive, camels nearby, dusty golden light",
+   "seed": 107
+  },
+  {
+   "out": "/home/user/studio2/baikonur/img/8.png",
+   "prompt": "a modern rocket launching at night from Baikonur cosmodrome in kazakhstan, glowing exhaust trail into the starry sky, crowd silhouettes watching, epic",
+   "seed": 108
+  }
+ ]
+}
